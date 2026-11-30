@@ -47,7 +47,7 @@ jobs:
           p = 'android/app/build.gradle'
           s = open(p).read()
           n = int(os.environ['RUN'])
-          code = str(3 + n)
+          code = str(6 + n)
           s = re.sub(r'versionCode \d+', 'versionCode ' + code, s)
           s = re.sub(r'versionName "[^"]*"', 'versionName "1.1.' + str(n) + '"', s)
           open(p, 'w').write(s)
