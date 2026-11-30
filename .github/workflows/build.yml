@@ -46,11 +46,12 @@ jobs:
           import re, os
           p = 'android/app/build.gradle'
           s = open(p).read()
-          n = os.environ['RUN']
-          s = re.sub(r'versionCode \d+', 'versionCode ' + n, s)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "1.0.' + n + '"', s)
+          n = int(os.environ['RUN'])
+          code = str(3 + n)
+          s = re.sub(r'versionCode \d+', 'versionCode ' + code, s)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "1.1.' + str(n) + '"', s)
           open(p, 'w').write(s)
-          print('versionCode', n, 'versionName 1.0.' + n)
+          print('versionCode', code, 'versionName 1.1.' + str(n))
           PY
       - name: Build release APK
         env:
