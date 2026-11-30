@@ -11,12 +11,12 @@ jobs:
       - name: Join and verify
         run: |
           set -e
-          cat parts/part-* | tr -d '\n' > project.b64.txt
+          cat parts2/part-* | tr -d '\n' > project.b64.txt
           echo "$(sha256sum project.b64.txt | cut -d' ' -f1)  project.b64.txt"
-          [ "$(sha256sum project.b64.txt | cut -d' ' -f1)" = "125f36bf39a1327ce1a399b6c86d8fa050f559a411b4dceed1dac9b656761635" ] || { echo "sha mismatch"; exit 1; }
+          [ "$(sha256sum project.b64.txt | cut -d' ' -f1)" = "869dcc310c37e85c6d402db802bc79c272ac9bbddb090b330083a70ce4aa4578" ] || { echo "sha mismatch"; exit 1; }
           base64 -d project.b64.txt > /tmp/p.zip
           unzip -tq /tmp/p.zip
-          git rm -rq parts
+          git rm -rq --ignore-unmatch parts parts2
           git config user.name "build-bot"
           git config user.email "bot@users.noreply.github.com"
           git add project.b64.txt
