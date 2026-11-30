@@ -11,7 +11,7 @@ jobs:
       - name: Join and verify
         run: |
           set -e
-          cat parts/part-* > project.b64.txt
+          cat parts/part-* | tr -d '\n' > project.b64.txt
           echo "$(sha256sum project.b64.txt | cut -d' ' -f1)  project.b64.txt"
           [ "$(sha256sum project.b64.txt | cut -d' ' -f1)" = "8a6d67571be7240d813fd094b28a1dc6a9f06bf01119d0ca35720dfad2a2fa33" ] || { echo "sha mismatch"; exit 1; }
           base64 -d project.b64.txt > /tmp/p.zip
