@@ -1,0 +1,24 @@
+name: Join project parts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and verify
+        run: |
+          set -e
+          cat parts/part-* > project.b64.txt
+          echo "$(sha256sum project.b64.txt | cut -d' ' -f1)  project.b64.txt"
+          [ "$(sha256sum project.b64.txt | cut -d' ' -f1)" = "8a6d67571be7240d813fd094b28a1dc6a9f06bf01119d0ca35720dfad2a2fa33" ] || { echo "sha mismatch"; exit 1; }
+          base64 -d project.b64.txt > /tmp/p.zip
+          unzip -tq /tmp/p.zip
+          git rm -rq parts
+          git config user.name "build-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add project.b64.txt
+          git commit -m "Add project.b64.txt"
+          git push origin HEAD:main
